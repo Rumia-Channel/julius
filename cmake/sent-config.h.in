@@ -1,0 +1,35 @@
+#ifndef JULIUS_SENT_CONFIG_H
+#define JULIUS_SENT_CONFIG_H
+
+#define LIBSENT_VERSION "@PROJECT_VERSION@"
+#define AUDIO_API_NAME "@JULIUS_AUDIO_API_NAME@"
+#define AUDIO_API_DESC "@JULIUS_AUDIO_API_DESC@"
+#define AUDIO_FORMAT_DESC "@JULIUS_AUDIO_FORMAT_DESC@"
+#define GZIP_READING_DESC "@JULIUS_GZIP_READING_DESC@"
+
+#cmakedefine STDC_HEADERS 1
+#cmakedefine WORDS_BIGENDIAN 1
+#cmakedefine USE_MIC 1
+#cmakedefine HAVE_ZLIB 1
+#cmakedefine HAVE_STRCASECMP 1
+#cmakedefine HAVE_SLEEP 1
+#cmakedefine HAVE_SOCKLEN_T 1
+#cmakedefine HAVE_UNISTD_H 1
+#ifndef HAVE_ZLIB
+#define ZCAT "@JULIUS_ZCAT@"
+#endif
+#if defined(_WIN32) && !defined(HAVE_ZLIB)
+#define popen _popen
+#define pclose _pclose
+#endif
+
+
+#cmakedefine HAVE_ALSA_ASOUNDLIB_H 1
+#cmakedefine HAS_ALSA 1
+#cmakedefine USE_ADDLOG_ARRAY 1
+#cmakedefine WORDS_INT 1
+#cmakedefine CLASS_NGRAM 1
+#cmakedefine MFCC_SINCOS_TABLE 1
+#cmakedefine USE_MBR 1
+
+#endif

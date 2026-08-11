@@ -43,7 +43,9 @@
 #define __SENT_STANDARD_DEFS__
 
 /* load site-dependent configuration by configure script */
-#if defined(_WIN32) && !defined(__CYGWIN32__) && !defined(__MINGW32__)
+#if defined(JULIUS_CMAKE_BUILD)
+#include <sent/config.h>
+#elif defined(_WIN32) && !defined(__CYGWIN32__) && !defined(__MINGW32__)
 #include <sent/config-msvc-libsent.h>
 #elif defined(__ANDROID__)
 #include <sent/config-android-libsent.h>

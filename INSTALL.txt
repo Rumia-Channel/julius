@@ -28,6 +28,28 @@ specifying "--prefix=..." to configure script.
   % ./configure --prefix=/opt
 
 -----------------------------------------------
+CMake (all platforms):
+
+  % cmake -S . -B build
+  % cmake --build build --parallel
+  % ctest --test-dir build --output-on-failure
+
+The CMake build enables the command-line recognizer and tools by default.
+The repository includes a vcpkg manifest for zlib.  When a system dependency
+is unavailable, set `VCPKG_ROOT` and use the matching preset:
+
+  % set VCPKG_ROOT=C:\path\to\vcpkg       (Windows)
+  % cmake --preset x64-windows
+  % cmake --build build/x64-windows --config Release
+
+Use `x64-linux` or `x64-osx` on those platforms.  The preset selects the
+vcpkg toolchain and static library linkage.  To enable ALSA microphone input
+on Linux, add `-DJULIUS_AUDIO_BACKEND=alsa` to the configure command.
+The existing Autotools and Visual Studio build files remain available for
+platform-specific builds.
+
+
+-----------------------------------------------
 Linux  (tested on Ubuntu-14.04 and later)
 
   % sudo apt-get install build-essential zlib1g-dev libsdl2-dev

@@ -1,0 +1,103 @@
+{
+  "version": 2,
+  "configurePresets": [
+    {
+      "name": "default",
+      "description": "Default build using Ninja Multi-Config and vcpkg",
+      "generator": "Ninja Multi-Config",
+      "binaryDir": "$env{BUILD_DIR}",
+      "environment": {
+        "BUILD_DIR": "build/${presetName}"
+      },
+      "cacheVariables": {
+        "CMAKE_C_STANDARD": "99",
+        "CMAKE_C_STANDARD_REQUIRED": "ON",
+        "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
+      }
+    },
+    {
+      "name": "windows",
+      "description": "Windows build using static vcpkg libraries",
+      "inherits": "default",
+      "cacheVariables": {
+        "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/toolchains/windows.cmake",
+        "VCPKG_CRT_LINKAGE": "static",
+        "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreaded$<$<CONFIG:Debug>:Debug>",
+        "JULIUS_AUDIO_BACKEND": "none"
+      }
+    },
+    {
+      "name": "x64-windows",
+      "description": "Windows x64 build",
+      "inherits": "windows",
+      "architecture": {
+        "value": "x64",
+        "strategy": "external"
+      },
+      "cacheVariables": {
+        "VCPKG_TARGET_TRIPLET": "x64-windows-static",
+        "VCPKG_TARGET_ARCHITECTURE": "x64"
+      }
+    },
+    {
+      "name": "linux",
+      "description": "Linux build using static vcpkg libraries",
+      "inherits": "default",
+      "cacheVariables": {
+        "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/toolchains/linux.cmake",
+        "VCPKG_CRT_LINKAGE": "dynamic",
+        "JULIUS_AUDIO_BACKEND": "none"
+      }
+    },
+    {
+      "name": "x64-linux",
+      "description": "Linux x64 build",
+      "inherits": "linux",
+      "architecture": {
+        "value": "x64",
+        "strategy": "external"
+      },
+      "cacheVariables": {
+        "VCPKG_TARGET_TRIPLET": "x64-linux",
+        "VCPKG_TARGET_ARCHITECTURE": "x64"
+      }
+    },
+    {
+      "name": "osx",
+      "description": "macOS build using static vcpkg libraries",
+      "inherits": "default",
+      "cacheVariables": {
+        "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/toolchains/osx.cmake",
+        "VCPKG_CRT_LINKAGE": "dynamic",
+        "JULIUS_AUDIO_BACKEND": "none"
+      }
+    },
+    {
+      "name": "x64-osx",
+      "description": "macOS x64 build",
+      "inherits": "osx",
+      "architecture": {
+        "value": "x64",
+        "strategy": "external"
+      },
+      "cacheVariables": {
+        "VCPKG_TARGET_TRIPLET": "x64-osx",
+        "VCPKG_TARGET_ARCHITECTURE": "x64"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "x64-windows",
+      "configurePreset": "x64-windows"
+    },
+    {
+      "name": "x64-linux",
+      "configurePreset": "x64-linux"
+    },
+    {
+      "name": "x64-osx",
+      "configurePreset": "x64-osx"
+    }
+  ]
+}

@@ -47,6 +47,10 @@
 ### Autotools ###
 
 autom4te.cache
+### CMake ###
+build/
+CMakeUserPresets.json
+
 
 ### VisualStudio ###
 ## Ignore Visual Studio temporary files, build results, and
@@ -135,3 +139,5 @@ ipch/
 *.vsp
 *.vspx
 *.sap
+# CocoIndex Code (ccc)
+/.cocoindex_code/

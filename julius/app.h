@@ -7,7 +7,9 @@
 
 #include <julius/juliuslib.h>
 
-#if defined(_WIN32) && !defined(__CYGWIN32__) && !defined(__MINGW32__)
+#if defined(JULIUS_CMAKE_BUILD)
+#include <julius/config.h>
+#elif defined(_WIN32) && !defined(__CYGWIN32__) && !defined(__MINGW32__)
 #include "config-msvc-julius.h"
 #else
 #include "config.h"

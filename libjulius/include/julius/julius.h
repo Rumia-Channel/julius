@@ -26,7 +26,10 @@
 #define __J_JULIUS_H__
 
 /* read configurable definitions */
-#if defined(_WIN32) && !defined(__CYGWIN32__) && !defined(__MINGW32__)
+#if defined(JULIUS_CMAKE_BUILD)
+# include <julius/config.h>
+# include <sent/config.h>
+#elif defined(_WIN32) && !defined(__CYGWIN32__) && !defined(__MINGW32__)
 # include <julius/config-msvc-libjulius.h>
 # include <sent/config-msvc-libsent.h>
 #elif defined(__ANDROID__)
@@ -36,8 +39,8 @@
 # include <julius/config-ios-libjulius.h>
 # include <sent/config-ios-libsent.h>
 #else
-#include <julius/config.h>
-#include <sent/config.h>
+# include <julius/config.h>
+# include <sent/config.h>
 #endif
 /* read built-in definitions */
 #include <julius/define.h>

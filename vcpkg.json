@@ -1,0 +1,7 @@
+{
+  "name": "julius",
+  "version-string": "4.6.0",
+  "dependencies": [
+    "zlib"
+  ]
+}

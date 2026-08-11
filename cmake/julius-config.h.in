@@ -1,0 +1,24 @@
+#ifndef JULIUS_ENGINE_CONFIG_H
+#define JULIUS_ENGINE_CONFIG_H
+
+#define JULIUS_PRODUCTNAME "JuliusLib"
+#define JULIUS_VERSION "@PROJECT_VERSION@"
+#define JULIUS_SETUP "@JULIUS_SETUP@"
+#define JULIUS_HOSTINFO "@JULIUS_HOSTINFO@"
+#define JULIUS_BUILD_INFO "@JULIUS_BUILD_INFO@"
+#define RETSIGTYPE void
+
+#cmakedefine STDC_HEADERS 1
+#cmakedefine HAVE_PTHREAD 1
+#cmakedefine UNIGRAM_FACTORING 1
+#cmakedefine LOWMEM2 1
+#cmakedefine PASS1_IWCD 1
+#cmakedefine SCAN_BEAM 1
+#cmakedefine GPRUNE_DEFAULT_BEAM 1
+#cmakedefine CONFIDENCE_MEASURE 1
+#cmakedefine LM_FIX_DOUBLE_SCORING 1
+#cmakedefine GRAPHOUT_DYNAMIC 1
+#cmakedefine GRAPHOUT_SEARCH 1
+#cmakedefine ENABLE_PLUGIN 1
+
+#endif
