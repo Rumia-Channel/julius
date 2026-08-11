@@ -22,7 +22,7 @@ jobs:
           - os: macos-latest
             preset: x64-osx
           - os: windows-latest
-            preset: x64-windows
+            preset: x64-windows-ninja
 
     steps:
       - name: Check out source

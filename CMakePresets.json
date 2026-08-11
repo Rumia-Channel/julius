@@ -10,6 +10,7 @@
         "BUILD_DIR": "build/${presetName}"
       },
       "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
         "CMAKE_C_STANDARD": "99",
         "CMAKE_C_STANDARD_REQUIRED": "ON",
         "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
@@ -19,6 +20,7 @@
       "name": "windows",
       "description": "Windows build using static vcpkg libraries",
       "inherits": "default",
+      "generator": "Visual Studio 18 2026",
       "cacheVariables": {
         "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/toolchains/windows.cmake",
         "VCPKG_CRT_LINKAGE": "static",
@@ -38,6 +40,12 @@
         "VCPKG_TARGET_TRIPLET": "x64-windows-static",
         "VCPKG_TARGET_ARCHITECTURE": "x64"
       }
+    },
+    {
+      "name": "x64-windows-ninja",
+      "description": "Windows x64 build with Ninja",
+      "inherits": "x64-windows",
+      "generator": "Ninja Multi-Config"
     },
     {
       "name": "linux",
@@ -90,6 +98,10 @@
     {
       "name": "x64-windows",
       "configurePreset": "x64-windows"
+    },
+    {
+      "name": "x64-windows-ninja",
+      "configurePreset": "x64-windows-ninja"
     },
     {
       "name": "x64-linux",

@@ -1,6 +1,7 @@
 {
   "name": "julius",
   "version-string": "4.6.0",
+  "builtin-baseline": "15ba82e5c7bde5a274cd06047664cff308ec1292",
   "dependencies": [
     "zlib"
   ]
